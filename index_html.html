@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/2KwDrskmR1wy7sTvkSx8vcW31fif3LPW/0e3aea35-ddd3-4b0d-aa8f-568ef9c9e812/files/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talahi Lawn Bros – Neighborhood Lawn Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root { --green: #22c55e; --green-dark: #16a34a; --green-deeper: #14532d; --black: #0f1a0f; --white: #f8faf8; }
+    * { scroll-behavior: smooth; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+    .grass-divider { width: 100%; height: 48px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48'%3E%3Cpath d='M0 48 Q30 0 60 24 Q90 48 120 24 Q150 0 180 24 Q210 48 240 24 Q270 0 300 24 Q330 48 360 24 Q390 0 420 24 Q450 48 480 24 Q510 0 540 24 Q570 48 600 24 Q630 0 660 24 Q690 48 720 24 Q750 0 780 24 Q810 48 840 24 Q870 0 900 24 Q930 48 960 24 Q990 0 1020 24 Q1050 48 1080 24 Q1110 0 1140 24 Q1170 48 1200 24 Q1230 0 1260 24 Q1290 48 1320 24 Q1350 0 1380 24 Q1410 48 1440 24 L1440 48 Z' fill='%2322c55e'/%3E%3C/svg%3E") center/cover no-repeat; }
+    .grass-divider-white { width: 100%; height: 48px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48'%3E%3Cpath d='M0 48 Q30 0 60 24 Q90 48 120 24 Q150 0 180 24 Q210 48 240 24 Q270 0 300 24 Q330 48 360 24 Q390 0 420 24 Q450 48 480 24 Q510 0 540 24 Q570 48 600 24 Q630 0 660 24 Q690 48 720 24 Q750 0 780 24 Q810 48 840 24 Q870 0 900 24 Q930 48 960 24 Q990 0 1020 24 Q1050 48 1080 24 Q1110 0 1140 24 Q1170 48 1200 24 Q1230 0 1260 24 Q1290 48 1320 24 Q1350 0 1380 24 Q1410 48 1440 24 L1440 48 Z' fill='%23f8faf8'/%3E%3C/svg%3E") center/cover no-repeat; }
+    #navbar { position: fixed; top: 0; width: 100%; z-index: 1000; transition: background 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled { background: rgba(15,26,15,0.97); box-shadow: 0 2px 24px rgba(34,197,94,0.15); }
+    .hero-bg { background: linear-gradient(135deg, rgba(15,26,15,0.85) 0%, rgba(20,83,45,0.75) 50%, rgba(15,26,15,0.9) 100%), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat; min-height: 100vh; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes pulse-green { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); } 50% { box-shadow: 0 0 0 16px rgba(34,197,94,0); } }
+    .animate-fadeUp { animation: fadeUp 0.7s ease forwards; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-green { animation: pulse-green 2s infinite; }
+    .fade-in-section { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in-section.visible { opacity: 1; transform: translateY(0); }
+    .service-card { transition: transform 0.3s, box-shadow 0.3s; cursor: default; }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(34,197,94,0.2); }
+    .review-card { transition: transform 0.3s; }
+    .review-card:hover { transform: scale(1.03); }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; font-weight: 700; border-radius: 50px; padding: 14px 32px; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; display: inline-block; text-decoration: none; }
+    .btn-green:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(34,197,94,0.4); }
+    .btn-outline { background: transparent; color: #22c55e; border: 2px solid #22c55e; font-weight: 700; border-radius: 50px; padding: 12px 28px; cursor: pointer; transition: all 0.2s; display: inline-block; text-decoration: none; }
+    .btn-outline:hover { background: #22c55e; color: white; }
+    .cal-day { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 600; font-size: 0.875rem; transition: all 0.2s; }
+    .cal-day:hover:not(.disabled):not(.empty) { background: #22c55e; color: white; }
+    .cal-day.selected { background: #22c55e; color: white; box-shadow: 0 4px 12px rgba(34,197,94,0.4); }
+    .cal-day.disabled { color: #9ca3af; cursor: not-allowed; }
+    .cal-day.today { border: 2px solid #22c55e; }
+    .form-input { width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 0.95rem; transition: border-color 0.2s; background: white; }
+    .form-input:focus { outline: none; border-color: #22c55e; }
+    .before-after { position: relative; overflow: hidden; border-radius: 16px; }
+    .ba-label { position: absolute; top: 12px; background: rgba(0,0,0,0.7); color: white; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 0.8rem; }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+    #toast { position: fixed; bottom: 24px; right: 24px; z-index: 9999; background: #22c55e; color: white; padding: 16px 24px; border-radius: 12px; font-weight: 600; transform: translateY(100px); opacity: 0; transition: all 0.4s; }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f1; }
+    ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<div id="toast">Booking submitted! We'll confirm soon.</div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="bg-transparent">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="#hero" class="flex items-center gap-3">
+        <img src="logo.png" alt="Talahi Lawn Bros" class="w-10 h-10 rounded-xl object-cover" />
+        <span class="text-white font-black text-lg tracking-tight">Talahi <span class="text-green-400">Lawn</span> Bros</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-gray-300 hover:text-green-400 transition font-medium text-sm">Services</a>
+        <a href="#about" class="text-gray-300 hover:text-green-400 transition font-medium text-sm">About</a>
+        <a href="#gallery" class="text-gray-300 hover:text-green-400 transition font-medium text-sm">Gallery</a>
+        <a href="#reviews" class="text-gray-300 hover:text-green-400 transition font-medium text-sm">Reviews</a>
+        <a href="#contact" class="text-gray-300 hover:text-green-400 transition font-medium text-sm">Contact</a>
+        <a href="#booking" class="btn-green text-sm py-2 px-5">Book Now</a>
+      </div>
+      <button id="hamburger" class="md:hidden text-white text-2xl focus:outline-none"><i class="fa fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden bg-gray-900 border-t border-green-800 px-4 pb-4 pt-2">
+    <a href="#services" class="block py-2 text-gray-300 hover:text-green-400 font-medium" onclick="closeMobileMenu()">Services</a>
+    <a href="#about" class="block py-2 text-gray-300 hover:text-green-400 font-medium" onclick="closeMobileMenu()">About</a>
+    <a href="#gallery" class="block py-2 text-gray-300 hover:text-green-400 font-medium" onclick="closeMobileMenu()">Gallery</a>
+    <a href="#reviews" class="block py-2 text-gray-300 hover:text-green-400 font-medium" onclick="closeMobileMenu()">Reviews</a>
+    <a href="#contact" class="block py-2 text-gray-300 hover:text-green-400 font-medium" onclick="closeMobileMenu()">Contact</a>
+    <a href="#booking" class="btn-green block text-center mt-3 py-3" onclick="closeMobileMenu()">Book Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hero-bg flex items-center justify-center px-4 relative">
+  <div class="max-w-4xl mx-auto text-center py-32 mt-16">
+    <div class="flex justify-center mb-8 animate-fadeUp">
+      <img src="logo.png" alt="Talahi Lawn Bros" class="w-36 h-36 md:w-56 md:h-56 rounded-3xl object-contain animate-float bg-white p-3 shadow-2xl" />
+    </div>
+    <div class="inline-flex items-center gap-2 bg-green-500/20 border border-green-500/40 rounded-full px-4 py-2 text-green-300 text-sm font-semibold mb-6 animate-fadeUp" style="animation-delay:0.1s">
+      Serving the Talahi neighborhood
+    </div>
+    <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-6 animate-fadeUp" style="animation-delay:0.2s">
+      Fresh Cuts, Friendly<br><span class="text-green-400">Service,</span> and a Yard<br><span class="text-green-300">You'll Be Proud Of</span>
+    </h1>
+    <p class="text-xl md:text-2xl text-gray-300 mb-10 font-medium animate-fadeUp" style="animation-delay:0.35s">
+      Neighborhood lawn care by hardworking local teens.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fadeUp" style="animation-delay:0.5s">
+      <a href="#booking" class="btn-green text-lg py-4 px-8 animate-pulse-green">Book Now</a>
+      <a href="#services" class="btn-outline text-lg py-4 px-8">View Services →</a>
+    </div>
+    <div class="grid grid-cols-2 gap-6 mt-16 animate-fadeUp max-w-xs mx-auto" style="animation-delay:0.6s">
+      <div class="text-center">
+        <div class="text-3xl font-black text-green-400">8</div>
+        <div class="text-gray-400 text-sm mt-1">Services Offered</div>
+      </div>
+      <div class="text-center border-l border-green-800">
+        <div class="text-3xl font-black text-green-400">Local</div>
+        <div class="text-gray-400 text-sm mt-1">Neighborhood Teens</div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-green-400 opacity-60 animate-float">
+    <i class="fa fa-chevron-down text-2xl"></i>
+  </div>
+</section>
+
+<div class="grass-divider" style="background-color: #f8faf8;"></div>
+
+<!-- SERVICES -->
+<section id="services" class="bg-white py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-14 fade-in-section">
+      <span class="text-green-500 font-bold text-sm uppercase tracking-widest">What We Do</span>
+      <h2 class="text-4xl md:text-5xl font-black text-gray-900 mt-2">Our Services</h2>
+      <p class="text-gray-500 mt-4 text-lg max-w-xl mx-auto">Affordable, reliable yard work by your neighborhood teens. No job too small!</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="service-card bg-gradient-to-br from-green-50 to-white border-2 border-green-100 rounded-2xl p-6 fade-in-section">
+        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-4">🌿</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Lawn Mowing</h3>
+        <p class="text-gray-500 text-sm mb-4">Depending on size of yard and time.</p>
+        <div class="text-green-600 font-black text-xl">$20–$50</div>
+      </div>
+      <div class="service-card bg-gradient-to-br from-green-50 to-white border-2 border-green-100 rounded-2xl p-6 fade-in-section">
+        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-4">🍂</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Leaf Raking</h3>
+        <p class="text-gray-500 text-sm mb-4">We rake, bag, and haul leaves so you don't have to lift a finger.</p>
+        <div class="text-green-600 font-black text-xl">$10</div>
+      </div>
+      <div class="service-card bg-gradient-to-br from-green-50 to-white border-2 border-green-100 rounded-2xl p-6 fade-in-section">
+        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-4">🌱</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Weed Pulling</h3>
+        <p class="text-gray-500 text-sm mb-4">Hand-pulled weeds from beds and cracks — down to the root.</p>
+        <div class="text-green-600 font-black text-xl">$5–$15</div>
+      </div>
+      <div class="service-card bg-gradient-to-br from-green-50 to-white border-2 border-green-100 rounded-2xl p-6 fade-in-section">
+        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-4">🧹</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Yard Cleanup</h3>
+        <p class="text-gray-500 text-sm mb-4">Full outdoor cleanup — debris, branches, leaves, and general tidying.</p>
+        <div class="text-green-600 font-black text-xl">$20+</div>
+      </div>
+      <div class="service-card bg-gradient-to-br from-green-50 to-white border-2 border-green-100 rounded-2xl p-6 fade-in-section">
+        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-4">💧</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Watering Plants</h3>
+        <p class="text-gray-500 text-sm mb-4">We water your plants and grass on schedule so they stay healthy.</p>
+        <div class="text-green-600 font-black text-xl">$10</div>
+      </div>
+      <div class="service-card bg-gradient-to-br from-green-50 to-white border-2 border-green-100 rounded-2xl p-6 fade-in-section">
+        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-4">✂️</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Hedge Trimming</h3>
+        <p class="text-gray-500 text-sm mb-4">Neatly shaped hedges and bushes that make your yard stand out.</p>
+        <div class="text-green-600 font-black text-xl">$10–$20</div>
+      </div>
+    </div>
+    <div class="text-center mt-14 fade-in-section">
+      <a href="#contact" class="btn-green text-lg py-4 px-10 inline-flex items-center gap-2">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<div style="background-color:#22c55e;"><div class="grass-divider-white"></div></div>
+
+<!-- ABOUT -->
+<section id="about" class="bg-green-500 py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in-section">
+        <span class="text-green-100 font-bold text-sm uppercase tracking-widest">Who We Are</span>
+        <h2 class="text-4xl md:text-5xl font-black text-white mt-3 mb-6 leading-tight">About Talahi<br>Lawn Bros</h2>
+        <p class="text-green-100 text-lg leading-relaxed mb-6">
+          We are two hardworking neighborhood teens providing reliable lawn care and yard cleanup services. We take pride in helping our community with affordable and friendly service.
+        </p>
+        <p class="text-green-100 text-lg leading-relaxed mb-8">
+          Based right here in the Talahi neighborhood, we know every yard on our street. When you hire us, you're supporting local kids who genuinely care about your home looking its best.
+        </p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white/20 rounded-2xl p-4 text-white text-center">
+            <div class="text-3xl font-black">2</div>
+            <div class="text-sm text-green-100 mt-1">Local Teens</div>
+          </div>
+          <div class="bg-white/20 rounded-2xl p-4 text-white text-center">
+            <div class="text-3xl font-black">8</div>
+            <div class="text-sm text-green-100 mt-1">Services Offered</div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in-section flex justify-center">
+        <div class="relative">
+          <img src="logo.png" alt="Talahi Lawn Bros" class="w-72 h-72 rounded-3xl object-contain bg-white p-4 shadow-2xl" />
+          <div class="absolute -bottom-4 -right-4 bg-white rounded-2xl p-3 shadow-xl">
+            <div class="text-green-600 font-black text-sm text-center">Local &amp; Trusted</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grass-divider" style="background-color: #f8faf8;"></div>
+
+<!-- GALLERY -->
+<section id="gallery" class="bg-white py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 fade-in-section">
+      <span class="text-green-500 font-bold text-sm uppercase tracking-widest">Our Work</span>
+      <h2 class="text-4xl md:text-5xl font-black text-gray-900 mt-2">Before & After</h2>
+      <p class="text-gray-500 mt-4 text-lg">See the Talahi Lawn Bros difference</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="before-after fade-in-section">
+        <div style="background: linear-gradient(135deg, #78716c 0%, #57534e 100%); height: 280px; border-radius: 16px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <span class="ba-label" style="left:12px;">BEFORE</span>
+          <div class="text-center text-white opacity-70"><div class="font-bold text-sm">Upload your before photo here</div></div>
+        </div>
+      </div>
+      <div class="before-after fade-in-section">
+        <div style="background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); height: 280px; border-radius: 16px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <span class="ba-label" style="right:12px; left:auto;">AFTER</span>
+          <div class="text-center text-white"><div class="font-bold text-sm">Upload your after photo here</div></div>
+        </div>
+      </div>
+      <div class="before-after fade-in-section">
+        <div style="background: linear-gradient(135deg, #92400e 0%, #78350f 100%); height: 280px; border-radius: 16px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <span class="ba-label" style="left:12px;">BEFORE</span>
+          <div class="text-center text-white opacity-70"><div class="font-bold text-sm">Upload your before photo here</div></div>
+        </div>
+      </div>
+      <div class="before-after fade-in-section">
+        <div style="background: linear-gradient(135deg, #14532d 0%, #22c55e 100%); height: 280px; border-radius: 16px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <span class="ba-label" style="right:12px; left:auto;">AFTER</span>
+          <div class="text-center text-white"><div class="font-bold text-sm">Upload your after photo here</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grass-divider" style="background-color: #0f1a0f;"></div>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-gray-900 py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 fade-in-section">
+      <span class="text-green-400 font-bold text-sm uppercase tracking-widest">Testimonials</span>
+      <h2 class="text-4xl md:text-5xl font-black text-white mt-2">What Neighbors Say</h2>
+    </div>
+    <div class="max-w-2xl mx-auto text-center fade-in-section">
+      <div class="bg-gray-800 border border-green-900 rounded-3xl p-10 md:p-14">
+        <div class="w-16 h-16 bg-green-700 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-star text-white text-2xl"></i>
+        </div>
+        <h3 class="text-2xl font-black text-white mb-3">Been a customer? We'd love to hear from you!</h3>
+        <p class="text-gray-400 mb-8 text-lg">Your review helps other neighbors find us and means the world to two hardworking local teens.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://www.google.com/maps/search/Talahi+Lawn+Bros" target="_blank" class="btn-green py-3 px-8 inline-flex items-center justify-center gap-2">
+            <i class="fab fa-google"></i> Leave a Google Review
+          </a>
+          <a href="https://nextdoor.com" target="_blank" class="btn-outline py-3 px-8 inline-flex items-center justify-center gap-2">
+            <i class="fas fa-home"></i> Review on Nextdoor
+          </a>
+        </div>
+        <p class="text-gray-600 text-sm mt-6">Or text us at <a href="tel:+19127308331" class="text-green-500 hover:underline">(912) 730-8331</a> — we read every message.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grass-divider" style="background-color: #f8faf8;"></div>
+
+<!-- BOOKING -->
+<section id="booking" class="bg-white py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14 fade-in-section">
+      <span class="text-green-500 font-bold text-sm uppercase tracking-widest">Schedule Your Service</span>
+      <h2 class="text-4xl md:text-5xl font-black text-gray-900 mt-2">Book a Visit</h2>
+      <p class="text-gray-500 mt-4 text-lg">Pick a date, choose a time, and we'll be there.</p>
+    </div>
+    <div class="bg-gradient-to-br from-green-50 to-white border-2 border-green-100 rounded-3xl p-6 md:p-10 shadow-xl fade-in-section">
+      <div class="bg-green-600 rounded-2xl p-4 mb-8 grid grid-cols-3 text-center text-white gap-2">
+        <div><div class="font-black text-sm md:text-base">Mon–Fri</div><div class="text-green-200 text-xs md:text-sm">4 PM – 7 PM</div></div>
+        <div class="border-x border-green-500"><div class="font-black text-sm md:text-base">Saturday</div><div class="text-green-200 text-xs md:text-sm">9 AM – 5 PM</div></div>
+        <div><div class="font-black text-sm md:text-base">Sunday</div><div class="text-red-300 text-xs md:text-sm">Closed</div></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div>
+          <h3 class="font-bold text-gray-800 text-lg mb-4">Choose a Date</h3>
+          <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <button onclick="prevMonth()" class="w-8 h-8 rounded-full bg-green-50 hover:bg-green-100 flex items-center justify-center text-green-700 font-bold">‹</button>
+              <div id="cal-header" class="font-bold text-gray-800"></div>
+              <button onclick="nextMonth()" class="w-8 h-8 rounded-full bg-green-50 hover:bg-green-100 flex items-center justify-center text-green-700 font-bold">›</button>
+            </div>
+            <div class="grid grid-cols-7 mb-2">
+              <div class="cal-day text-xs font-bold text-gray-400 cursor-default">Su</div>
+              <div class="cal-day text-xs font-bold text-gray-400 cursor-default">Mo</div>
+              <div class="cal-day text-xs font-bold text-gray-400 cursor-default">Tu</div>
+              <div class="cal-day text-xs font-bold text-gray-400 cursor-default">We</div>
+              <div class="cal-day text-xs font-bold text-gray-400 cursor-default">Th</div>
+              <div class="cal-day text-xs font-bold text-gray-400 cursor-default">Fr</div>
+              <div class="cal-day text-xs font-bold text-gray-400 cursor-default">Sa</div>
+            </div>
+            <div id="cal-grid" class="grid grid-cols-7 gap-1"></div>
+          </div>
+          <div id="time-section" class="mt-6 hidden">
+            <h3 class="font-bold text-gray-800 text-lg mb-3">Choose a Time</h3>
+            <div id="time-slots" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold text-gray-800 text-lg mb-4">Your Details</h3>
+          <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+            <div>
+              <label class="text-sm font-semibold text-gray-700 mb-1 block">Full Name *</label>
+              <input type="text" id="b-name" class="form-input" placeholder="Jane Smith" required />
+            </div>
+            <div>
+              <label class="text-sm font-semibold text-gray-700 mb-1 block">Address *</label>
+              <input type="text" id="b-addr" class="form-input" placeholder="123 Talahi Dr, St. Paul, MN" required />
+            </div>
+            <div>
+              <label class="text-sm font-semibold text-gray-700 mb-1 block">Phone Number *</label>
+              <input type="tel" id="b-phone" class="form-input" placeholder="Your phone number" required />
+            </div>
+            <div>
+              <label class="text-sm font-semibold text-gray-700 mb-1 block">Service Requested *</label>
+              <select id="b-service" class="form-input" required>
+                <option value="">— Select a service —</option>
+                <option>Lawn Mowing — $20–$50</option>
+                <option>Leaf Raking — $10</option>
+                <option>Weed Pulling — $5–$15</option>
+                <option>Yard Cleanup — $20+</option>
+                <option>Watering Plants &amp; Grass — $10</option>
+                <option>Hedge Trimming — $10–$20</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm font-semibold text-gray-700 mb-1 block">Notes (optional)</label>
+              <textarea id="b-notes" class="form-input" rows="3" placeholder="Any special instructions or details…"></textarea>
+            </div>
+            <div id="booking-summary" class="hidden bg-green-50 border border-green-200 rounded-xl p-3 text-sm text-green-700">
+              <span id="summary-text"></span>
+            </div>
+            <button type="submit" class="btn-green w-full text-lg py-4 mt-2">Confirm Booking</button>
+            <p class="text-xs text-gray-400 text-center">We'll reach out within 24 hours to confirm your appointment.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grass-divider" style="background-color: #f0fdf4;"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-green-50 py-20 px-4">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-14 fade-in-section">
+      <span class="text-green-500 font-bold text-sm uppercase tracking-widest">Reach Out</span>
+      <h2 class="text-4xl md:text-5xl font-black text-gray-900 mt-2">Get a Free Quote</h2>
+      <p class="text-gray-500 mt-4 text-lg">Questions? Tell us about your yard and we'll get back to you fast.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="fade-in-section space-y-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-green-600"></i></div>
+          <div>
+            <div class="font-bold text-gray-800">Phone</div>
+            <a href="tel:+19127308331" class="text-green-600 hover:underline">(912) 730-8331</a>
+            <div class="text-xs text-gray-400 mt-1">Call or text anytime</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-green-600"></i></div>
+          <div>
+            <div class="font-bold text-gray-800">Email</div>
+            <a href="mailto:hello@talahlawnbros.com" class="text-green-600 hover:underline">hello@talahlawnbros.com</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-green-600"></i></div>
+          <div>
+            <div class="font-bold text-gray-800">Area Served</div>
+            <div class="text-gray-600">Talahi Neighborhood, St. Paul, MN</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fas fa-share-alt text-green-600"></i></div>
+          <div>
+            <div class="font-bold text-gray-800 mb-2">Follow Us</div>
+            <div class="flex gap-3">
+              <a href="#" class="w-10 h-10 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center text-white transition"><i class="fab fa-instagram text-sm"></i></a>
+              <a href="#" class="w-10 h-10 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center text-white transition"><i class="fab fa-facebook-f text-sm"></i></a>
+              <a href="#" class="w-10 h-10 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center text-white transition"><i class="fab fa-tiktok text-sm"></i></a>
+              <a href="#" class="w-10 h-10 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center text-white transition"><i class="fas fa-home text-sm"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in-section">
+        <form id="quote-form" onsubmit="submitQuote(event)" class="bg-white rounded-2xl p-6 shadow-md border border-green-100 space-y-4">
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1 block">Your Name</label>
+            <input type="text" class="form-input" placeholder="Jane Smith" required />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1 block">Phone or Email</label>
+            <input type="text" class="form-input" placeholder="Your phone or email" required />
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1 block">What service do you need?</label>
+            <select class="form-input" required>
+              <option value="">— Pick a service —</option>
+              <option>Lawn Mowing</option>
+              <option>Leaf Raking</option>
+              <option>Weed Pulling</option>
+              <option>Yard Cleanup</option>
+              <option>Watering Plants</option>
+              <option>Hedge Trimming</option>
+              <option>Multiple services</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-semibold text-gray-700 mb-1 block">Tell us about your yard</label>
+            <textarea class="form-input" rows="3" placeholder="Rough yard size, any special notes…"></textarea>
+          </div>
+          <button type="submit" class="btn-green w-full py-3">Request Free Quote</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grass-divider" style="background-color: #0f1a0f;"></div>
+
+<!-- FOOTER -->
+<footer class="bg-gray-950 text-white py-14 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="logo.png" alt="Talahi Lawn Bros" class="w-12 h-12 rounded-xl object-cover" />
+          <div>
+            <div class="font-black text-xl">Talahi Lawn Bros</div>
+            <div class="text-green-400 text-xs">Neighborhood Lawn Care</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">Two local teens. Eight great services. One neighborhood kept beautiful.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-4 text-lg">Services</h4>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li>Lawn Mowing</li>
+          <li>Leaf Raking</li>
+          <li>Hedge Trimming</li>
+          <li>Yard Cleanup</li>
+          <li>Watering Plants</li>
+          <li>Weed Pulling</li>
+          <li>Trash Can Curb Service</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-4 text-lg">Contact</h4>
+        <div class="space-y-3 text-gray-400 text-sm">
+          <div class="flex items-center gap-2"><i class="fas fa-phone text-green-500 w-4"></i> <a href="tel:+19127308331" class="hover:text-green-400">(912) 730-8331</a></div>
+          <div class="flex items-center gap-2"><i class="fas fa-envelope text-green-500 w-4"></i> <a href="mailto:hello@talahlawnbros.com" class="hover:text-green-400">hello@talahlawnbros.com</a></div>
+          <div class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-green-500 w-4"></i> Talahi, St. Paul, MN</div>
+          <div class="flex gap-3 mt-4">
+            <a href="#" class="w-9 h-9 bg-green-700 hover:bg-green-600 rounded-full flex items-center justify-center transition"><i class="fab fa-instagram text-xs"></i></a>
+            <a href="#" class="w-9 h-9 bg-green-700 hover:bg-green-600 rounded-full flex items-center justify-center transition"><i class="fab fa-facebook-f text-xs"></i></a>
+            <a href="#" class="w-9 h-9 bg-green-700 hover:bg-green-600 rounded-full flex items-center justify-center transition"><i class="fab fa-tiktok text-xs"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-gray-500 text-sm">© 2025 Talahi Lawn Bros. All rights reserved.</div>
+      <div class="text-gray-600 text-xs">Made with pride in the neighborhood</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    hamburger.innerHTML = mobileMenu.classList.contains('open') ? '<i class="fa fa-times"></i>' : '<i class="fa fa-bars"></i>';
+  });
+  function closeMobileMenu() { mobileMenu.classList.remove('open'); hamburger.innerHTML = '<i class="fa fa-bars"></i>'; }
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in-section').forEach(el => fadeObserver.observe(el));
+  let currentDate = new Date(), selectedDate = null, selectedTime = null;
+  const WEEKDAY_SLOTS = ['4:00 PM','4:30 PM','5:00 PM','5:30 PM','6:00 PM','6:30 PM','7:00 PM'];
+  const SATURDAY_SLOTS = ['9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM','1:00 PM','1:30 PM','2:00 PM','2:30 PM','3:00 PM','3:30 PM','4:00 PM','4:30 PM'];
+  const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function renderCalendar() {
+    const y = currentDate.getFullYear(), m = currentDate.getMonth();
+    document.getElementById('cal-header').textContent = `${MONTH_NAMES[m]} ${y}`;
+    const firstDay = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m+1, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+    const grid = document.getElementById('cal-grid'); grid.innerHTML = '';
+    for (let i = 0; i < firstDay; i++) { const el = document.createElement('div'); el.className = 'cal-day empty'; grid.appendChild(el); }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(y, m, d), dow = date.getDay();
+      const el = document.createElement('div'); el.textContent = d; el.className = 'cal-day';
+      if (date < today || dow === 0) { el.classList.add('disabled'); }
+      else {
+        if (date.getTime() === today.getTime()) el.classList.add('today');
+        if (selectedDate && date.toDateString() === selectedDate.toDateString()) el.classList.add('selected');
+        el.addEventListener('click', () => selectDate(date));
+      }
+      grid.appendChild(el);
+    }
+  }
+  function selectDate(date) {
+    selectedDate = date; selectedTime = null; renderCalendar();
+    const slots = date.getDay() === 6 ? SATURDAY_SLOTS : WEEKDAY_SLOTS;
+    document.getElementById('time-section').classList.remove('hidden');
+    const sg = document.getElementById('time-slots'); sg.innerHTML = '';
+    slots.forEach(t => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = t;
+      btn.className = 'py-2 px-1 rounded-xl border-2 border-green-200 text-green-700 font-semibold text-xs hover:border-green-500 hover:bg-green-50 transition';
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#time-slots button').forEach(b => b.classList.remove('border-green-600','bg-green-600','text-white'));
+        btn.classList.add('border-green-600','bg-green-600','text-white'); selectedTime = t; updateSummary();
+      });
+      sg.appendChild(btn);
+    });
+    updateSummary();
+  }
+  function updateSummary() {
+    const sum = document.getElementById('booking-summary'), txt = document.getElementById('summary-text');
+    if (selectedDate && selectedTime) { sum.classList.remove('hidden'); txt.textContent = `${selectedDate.toDateString()} at ${selectedTime}`; }
+    else if (selectedDate) { sum.classList.remove('hidden'); txt.textContent = `${selectedDate.toDateString()} — please pick a time`; }
+    else { sum.classList.add('hidden'); }
+  }
+  function prevMonth() { currentDate.setMonth(currentDate.getMonth()-1); renderCalendar(); }
+  function nextMonth() { currentDate.setMonth(currentDate.getMonth()+1); renderCalendar(); }
+  renderCalendar();
+  function submitBooking(e) {
+    e.preventDefault();
+    if (!selectedDate) { alert('Please select a date.'); return; }
+    if (!selectedTime) { alert('Please select a time slot.'); return; }
+    showToast(`Booking for ${selectedDate.toDateString()} at ${selectedTime} submitted!`);
+    e.target.reset(); selectedDate = null; selectedTime = null;
+    document.getElementById('time-section').classList.add('hidden');
+    document.getElementById('booking-summary').classList.add('hidden');
+    renderCalendar();
+  }
+  function submitQuote(e) { e.preventDefault(); showToast("Quote request sent! We'll reach out soon."); e.target.reset(); }
+  function showToast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
